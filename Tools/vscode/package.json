@@ -1,0 +1,58 @@
+{
+  "name": "macstation-debug",
+  "displayName": "MacStation: PlayStation debugger",
+  "description": "Debug PlayStation programs on MacStation: breakpoints in your source, stepping forwards and backwards, registers, memory, disassembly and watchpoints.",
+  "version": "0.1.0",
+  "publisher": "AcornPlayground",
+  "license": "GPL-3.0-or-later",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Debuggers"],
+  "keywords": ["playstation", "psx", "ps1", "mips", "emulator"],
+  "main": "./extension.js",
+  "activationEvents": ["onDebugResolve:macstation", "onDebugDynamicConfigurations:macstation"],
+  "contributes": {
+    "configuration": {
+      "title": "MacStation",
+      "properties": {
+        "macstation.server": {
+          "type": "string",
+          "default": "",
+          "description": "Where macstation-mcp is. Leave it empty to use the one in MacStation, wherever the app is."
+        }
+      }
+    },
+    "breakpoints": [{ "language": "c" }, { "language": "cpp" }, { "language": "rust" }, { "language": "asm" }, { "language": "mips" }],
+    "debuggers": [
+      {
+        "type": "macstation",
+        "label": "MacStation (PlayStation)",
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": { "type": "string", "description": "What to run: an ELF (best: it has your source lines), a PS-X EXE, or a disc image." },
+              "symbols": { "type": "string", "description": "An ELF or map file to take names and lines from, when the program is an EXE or a disc." },
+              "disc": { "type": "string", "description": "A disc image to put in the drive with the program." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop at the program's first instruction." },
+              "window": { "type": "boolean", "default": true, "description": "Run in the MacStation window. Otherwise in a hidden console." }
+            }
+          },
+          "attach": {
+            "properties": {
+              "symbols": { "type": "string", "description": "An ELF or map file to take names and lines from." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop as soon as it's attached." }
+            }
+          }
+        },
+        "initialConfigurations": [
+          { "type": "macstation", "request": "launch", "name": "Run on MacStation", "program": "${workspaceFolder}/build/game.elf" }
+        ],
+        "configurationSnippets": [
+          { "label": "MacStation: Run a program", "body": { "type": "macstation", "request": "launch", "name": "Run on MacStation", "program": "^\"\\${workspaceFolder}/${1:build/game.elf}\"" } },
+          { "label": "MacStation: Run a disc, with symbols", "body": { "type": "macstation", "request": "launch", "name": "Run the disc on MacStation", "program": "^\"\\${workspaceFolder}/${1:dist/game.cue}\"", "symbols": "^\"\\${workspaceFolder}/${2:build/game.elf}\"" } },
+          { "label": "MacStation: Attach to the console in the window", "body": { "type": "macstation", "request": "attach", "name": "Attach to MacStation" } }
+        ]
+      }
+    ]
+  }
+}

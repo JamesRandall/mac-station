@@ -1,0 +1,5 @@
+module CStation {
+    header "station.h"
+    link "station"
+    export *
+}
