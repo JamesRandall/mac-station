@@ -1,8 +1,18 @@
 # MacStation
 
-A PlayStation emulator for the Mac: a Rust core with a native SwiftUI and Metal app, a Game Library, a debugger that steps backwards, and an MCP server for AI agents. It's the sibling of MacBeeb and MacArch.
+A PlayStation emulator for the Mac: a Rust core with a native SwiftUI and Metal app, a Game Library, a debugger that steps backwards, and an MCP server for AI agents.
+
+![Server Slaughter running in MacStation, with its CRT display](docs/console.jpg)
 
 It comes with OpenBIOS, a free BIOS, so it works as it is. It doesn't come with games: use discs you own.
+
+MacStation is a sibling of the [Acorn Playground](https://acornplayground.org) emulators, and is built the way they are:
+
+- **[MacBeeb](https://github.com/acorn-playground/macbeeb)**: the BBC Micro
+- **[MacElk](https://github.com/acorn-playground/macelk)**: the Acorn Electron
+- **[MacArch](https://github.com/acorn-playground/macarch)**: the Acorn Archimedes
+
+You can try all three in your browser at [acornplayground.org](https://acornplayground.org).
 
 ## Build and run
 
@@ -17,6 +27,8 @@ DEV=1 scripts/build-app.sh      # while working on it: seconds, not a minute
 
 ## The app
 
+![The welcome screen](docs/welcome.jpg)
+
 - **Welcome screen**, with ways into the console, the library and the debugger. Choose what opens first at its foot.
 - **Discs**: CUE and BIN, CHD, ISO, IMG, CCD (with an `.sbi` file beside it for a protected one). **Programs**: PS-X EXE and ELF. Open one, drop it on the window, or double-click it in the Finder.
 - **Game Library** (⌘L): drag in discs or whole folders. They stay where they are. Covers are yours to choose (drop a picture on a game, or keep one beside the disc with its name). The Classics shelf is a Top 25 that lights up as you add your own discs.
@@ -28,6 +40,8 @@ DEV=1 scripts/build-app.sh      # while working on it: seconds, not a minute
 - Sharp, smooth or CRT display, screenshots, movies, faster discs, full speed.
 
 ## The debugger (⌘D)
+
+![The debugger, stopped at a vertical blank interrupt](docs/debugger.png)
 
 Disassembly with your source lines, a memory editor, CPU and GTE registers, the call stack, the hardware, and every sound channel (click one to silence it). Breakpoints on code, reads, writes, exceptions, interrupts and BIOS calls, with conditions, counts, and messages instead of stopping. Step over F6, into F7, out F8, a frame F9, **back ⇧F7**, and run backwards to a breakpoint ⇧F5. Trace, profile, change instructions as it runs, and look through video memory (⇧⌘D) as textures and palettes.
 

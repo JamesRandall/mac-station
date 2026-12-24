@@ -23,8 +23,21 @@ enum SelfTest {
         guard let w = NSApp.windows.first(where: { $0.identifier?.rawValue.hasPrefix(id.rawValue) == true && $0.isVisible }), let v = w.contentView?.superview ?? w.contentView,
               let r = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return check("window \(id.rawValue)", false) }
         v.cacheDisplay(in: v.bounds, to: r)
+        // Metal's picture isn't in that, so it's drawn again where it goes.
+        if id == .console, let tv = television(in: v), let i = Machine.shared.renderer?.image(width: Int(tv.bounds.width * 2), height: Int(tv.bounds.height * 2)) {
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: r)
+            var f = tv.convert(tv.safeAreaRect, to: v)
+            if v.isFlipped { f.origin.y = v.bounds.height - f.maxY }
+            NSGraphicsContext.current?.cgContext.draw(i, in: f)
+            NSGraphicsContext.restoreGraphicsState()
+        }
         try? r.representation(using: .png, properties: [:])?.write(to: folder.appendingPathComponent("\(id.rawValue).png"))
         check("window \(id.rawValue)", true, "\(Int(w.frame.width))x\(Int(w.frame.height))")
+    }
+
+    private static func television(in v: NSView) -> ConsoleMTKView? {
+        v as? ConsoleMTKView ?? v.subviews.lazy.compactMap { television(in: $0) }.first
     }
 
     static func start() {
