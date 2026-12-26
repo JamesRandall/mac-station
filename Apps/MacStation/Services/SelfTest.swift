@@ -48,11 +48,30 @@ enum SelfTest {
         }
     }
 
+    /// Closing the window and switching on again: it's the new console that's to be seen.
+    private static func reopens() async {
+        let m = Machine.shared
+        let window = { NSApp.windows.first { $0.identifier?.rawValue.hasPrefix(Windows.ID.console.rawValue) == true && $0.isVisible } }
+        for turn in 1...3 {
+            Windows.open(.console)
+            m.switchOn()
+            await wait(1)
+            let r = window()?.contentView.flatMap { television(in: $0) }?.renderer, n = r?.draws ?? 0
+            await wait(1)
+            check("the window's drawn, opening \(turn)", (r?.draws ?? 0) - n > 20, "\((r?.draws ?? 0) - n) a second")
+            check("with what's running, opening \(turn)", m.host != nil && r != nil && r === m.renderer && r?.host === m.host)
+            window()?.performClose(nil)
+            check("closing the window switches off", await until(3) { !m.isOn })
+            await wait(0.5)
+        }
+    }
+
     private static func run() async {
         await wait(1.5)
         let m = Machine.shared
         check("opens", NSApp.windows.contains { $0.isVisible }, NSApp.windows.map { "\($0.identifier?.rawValue ?? "-") \($0.isVisible)" }.joined(separator: ", "))
         shoot(.welcome)
+        await reopens()
         guard let disc = ProcessInfo.processInfo.environment["MACSTATION_SELFTEST_DISC"].map({ URL(fileURLWithPath: $0) }) else { return check("a disc to test with", false) }
         m.open(disc)
         check("no error opening", m.error == nil, m.error ?? "")

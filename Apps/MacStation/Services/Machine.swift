@@ -21,6 +21,8 @@ final class Machine {
 
     @ObservationIgnored private(set) var host: EmulatorHost?
     @ObservationIgnored var renderer: Renderer?
+    /// How many times it's been switched on.
+    private(set) var timesOn = 0
     private(set) var isOn = false
     private(set) var disc: DiscInfo?
     private(set) var program: URL?
@@ -76,6 +78,7 @@ final class Machine {
             h.onCardWritten = { slot, d in Task { @MainActor in Machine.shared.saveCard(slot, d) } }
             host = h
             isOn = true
+            timesOn += 1
             paused = false
             stopReason = nil
             insertCards()

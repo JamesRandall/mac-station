@@ -9,7 +9,10 @@ struct ConsoleWindow: View {
     var body: some View {
         ZStack {
             Color.black
+            // (A new one each time it's switched on. SwiftUI keeps a closed window for the next time, but
+            // closing it stops a Metal view's clock for good: the last picture would stay there.)
             ConsoleView(machine: machine)
+                .id(machine.timesOn)
                 .opacity(machine.isOn ? 1 : 0)
             if machine.isOn, machine.disc == nil, machine.program == nil, (machine.host?.published.now ?? 0) == 0 { ProgressView() }
             if machine.stopReason != nil || machine.paused { pausedBadge }

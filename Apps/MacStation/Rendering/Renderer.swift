@@ -34,7 +34,10 @@ final class Renderer: NSObject, MTKViewDelegate {
 
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
 
+    /// How many times the window's been drawn.
+    private(set) var draws = 0
     func draw(in view: MTKView) {
+        draws += 1
         guard let pass = view.currentRenderPassDescriptor, let drawable = view.currentDrawable, let c = queue.makeCommandBuffer() else { return }
         encode(c, pass, view.drawableSize)
         c.present(drawable)
