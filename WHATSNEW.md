@@ -1,5 +1,11 @@
 <!-- Each release's notes: Help > What's New, and Sparkle's update window. -->
 
+## 0.1.1 — December 2026
+
+- Loading a saved state from later on no longer freezes the window.
+- An AI agent, or an editor, that goes before it’s been answered no longer ends the app.
+- In the debugger, F5 to F9 always do what they should, F7 stepping forwards and ⇧F7 back. Next Frame has a button of its own.
+
 ## 0.1 — December 2026
 
 The first MacStation.
