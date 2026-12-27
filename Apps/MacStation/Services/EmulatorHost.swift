@@ -151,7 +151,9 @@ final class EmulatorHost: @unchecked Sendable {
             if !todo.isEmpty { condition.lock(); let again = !commands.isEmpty; condition.unlock(); if again { continue } }
 
             for port in 0..<2 { s.input(port: port, held?.port == port ? held!.pad : pads[port]) }
-            if s.now < last { last = s.now }
+            // (A state that's been loaded, or a rewind, is a jump: not time to be waited for.)
+            measured.cycles = measured.cycles &+ (s.now &- last)
+            last = s.now
             let before = s.now
             var budget: UInt64 = 700_000
             condition.lock(); let run = agentRun; condition.unlock()
