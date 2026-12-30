@@ -90,3 +90,11 @@ The last goes through the app's windows with a disc, and leaves pictures and `re
 To Martin Korth and everyone behind [psx-spx](https://psx-spx.consoledev.net), to PCSX-Redux for OpenBIOS, and to the authors of [ps1-tests](https://github.com/JaCzekanski/ps1-tests). Licences are in `Licences/`.
 
 MacStation is free under the GPL, version 3 or later. PlayStation is a trademark of Sony Interactive Entertainment, which has nothing to do with this.
+
+## Licensing
+
+This project is publicly distributed under the GNU General Public License, version 3 or later.
+
+James Randall, as copyright holder, retains the right to distribute and license his original code under alternative terms, including incorporation into proprietary commercial products published under the Playable Things brand.
+
+Third-party components remain subject to their respective licences. This statement does not alter the rights granted to recipients under the GNU General Public License.
