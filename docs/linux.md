@@ -62,7 +62,7 @@ In `Apps/MacStation/Linux`:
 ## What's different from the Mac
 
 - **Shortcuts** use Ctrl where the Mac uses ⌘: Ctrl+O, Ctrl+P, and so on (menu ▸ Keyboard Shortcuts).
-- **Updates.** There's no Sparkle: Check for Updates asks GitHub for the latest release and, if it's newer, offers its page.
+- **Updates.** There's no Sparkle, and nothing installs itself. Once a day the app asks GitHub for the latest release, and shows a notification if it's newer, which opens its page; Settings ▸ General turns that off. Check for Updates asks there and then.
 - **The timeline** is a window of its own, over the console's.
 - **Video memory.** Alt+click chooses a palette, where the Mac has Option-click. (Some desktops keep Alt+click for moving windows: Choose from the picture does the same.)
 - The library's + adds discs or a folder of them from two menu items: GTK's file dialog asks for one or the other.
