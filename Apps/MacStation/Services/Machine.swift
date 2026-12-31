@@ -1,8 +1,11 @@
-import AppKit
+import Foundation
+import Observation
 import StationAgent
 import StationKit
+#if os(macOS)
+import AppKit
 import SwiftUI
-import UniformTypeIdentifiers
+#endif
 
 /// The console in the window: what the menus, toolbar, library and agents
 /// all work.
@@ -171,18 +174,16 @@ final class Machine {
             GameLibrary.shared.played(u, info: disc!)
         }
         AppSettings.shared.remember(u)
-        NSDocumentController.shared.noteNewRecentDocumentURL(u)
+        Platform.noteRecent(u)
         if restart { resume(); insertCards() }
         debugger.changed()
         return r
     }
 
     func openDisc(swap: Bool = false) {
-        let p = NSOpenPanel()
-        p.allowedContentTypes = (Self.discTypes + (swap ? [] : Self.programTypes + [Self.stateType])).compactMap { UTType(filenameExtension: $0) }
-        p.message = swap ? "Choose the disc to swap in" : "Choose a disc image or program"
-        guard p.runModal() == .OK, let u = p.url else { return }
-        if swap { swapDisc(u) } else { open(u) }
+        Platform.choose(Self.discTypes + (swap ? [] : Self.programTypes + [Self.stateType]), swap ? "Choose the disc to swap in" : "Choose a disc image or program") { [self] u in
+            if swap { swapDisc(u) } else { open(u) }
+        }
     }
     func swapDisc(_ u: URL) { self.do { _ = try start(u, restart: false); say("Swapped the disc") } }
 
@@ -302,14 +303,10 @@ final class Machine {
         self.do { try loadState(quickURL(slot)); say("Loaded") }
     }
     func saveStateAs() {
-        let p = NSSavePanel()
-        p.nameFieldStringValue = "\(title).\(Self.stateType)"
-        if p.runModal() == .OK, let u = p.url { self.do { try saveState(u) } }
+        Platform.save(as: "\(title).\(Self.stateType)") { [self] u in self.do { try saveState(u) } }
     }
     func loadStateFrom() {
-        let p = NSOpenPanel()
-        p.allowedContentTypes = [UTType(filenameExtension: Self.stateType)].compactMap(\.self)
-        if p.runModal() == .OK, let u = p.url { self.do { try loadState(u) } }
+        Platform.choose([Self.stateType]) { [self] u in self.do { try loadState(u) } }
     }
 
     // MARK: Memory cards
@@ -362,8 +359,7 @@ final class Machine {
     }
     func copyScreenshot() {
         guard let i = host?.published.picture.television else { return }
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.writeObjects([NSImage(cgImage: i, size: .zero)])
+        Platform.copy(i)
         say("Copied")
     }
     func toggleRecording() {
@@ -385,6 +381,7 @@ final class Machine {
 @MainActor
 enum Windows {
     enum ID: String { case welcome, console, library, debugger, vram, cards, disc, bios, agentSetup = "mcp-setup", agentLog = "mcp-log", whatsNew = "whats-new" }
+    #if os(macOS)
     static var action: OpenWindowAction?
     static var dismiss: DismissWindowAction?
     static func adopt(_ open: OpenWindowAction, _ dismiss: DismissWindowAction) {
@@ -396,4 +393,5 @@ enum Windows {
         action?(id: id.rawValue)
         NSApp.activate()
     }
+    #endif
 }

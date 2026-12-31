@@ -1,4 +1,4 @@
-import SwiftUI
+import Foundation
 
 /// MacStation's Top 25: what to look out on your shelves. It's a guide, not
 /// a shop: each lights up when your own disc of it is in the library.

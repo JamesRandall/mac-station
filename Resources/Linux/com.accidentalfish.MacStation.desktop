@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=MacStation
+GenericName=PlayStation Emulator
+Comment=The PlayStation: games, a library and a debugger
+Exec=@EXEC@ %U
+Icon=com.accidentalfish.MacStation
+Terminal=false
+StartupNotify=true
+Categories=Game;Emulator;
+Keywords=PlayStation;PSX;PS1;Emulator;MIPS;Console;
+MimeType=application/x-cue;application/x-mame-chd;application/x-ccd;application/x-macstation-program;application/vnd.efi.iso;application/x-macstation-state;

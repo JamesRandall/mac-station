@@ -78,14 +78,26 @@ public func isProgram(_ path: String) -> Bool {
 }
 
 public enum AgentPaths {
+    #if os(Linux)
+    /// The XDG data folder's.
+    public static var supportDirectory: String {
+        let data = ProcessInfo.processInfo.environment["XDG_DATA_HOME"].flatMap { $0.hasPrefix("/") ? $0 : nil } ?? NSHomeDirectory() + "/.local/share"
+        return data + "/MacStation"
+    }
+    #else
     public static var supportDirectory: String {
         NSHomeDirectory() + "/Library/Application Support/MacStation"
     }
+    #endif
 
     /// OpenBIOS, beside this program in the app, or in the source tree.
     public static var openBIOS: URL? {
         let exe = (Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0])).resolvingSymlinksInPath()
         var places = [exe.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/openbios.bin")]
+        #if os(Linux)
+        // (Installed, it's in share, beside this.)
+        places.append(exe.deletingLastPathComponent().appendingPathComponent("share/openbios.bin"))
+        #endif
         var up = exe.deletingLastPathComponent()
         for _ in 0..<8 {
             places.append(up.appendingPathComponent("resources/openbios.bin"))

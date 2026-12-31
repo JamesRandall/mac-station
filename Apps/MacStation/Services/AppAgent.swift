@@ -1,7 +1,7 @@
 import Foundation
+import Observation
 import StationAgent
 import StationKit
-import SwiftUI
 
 /// What agents have done here.
 @MainActor @Observable

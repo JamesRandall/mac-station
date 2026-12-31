@@ -12,6 +12,11 @@ const bundleID = "com.accidentalfish.macstation";
 function findServer() {
   const set = vscode.workspace.getConfiguration("macstation").get("server");
   if (set) return Promise.resolve(set);
+  if (process.platform === "linux") {
+    const places = [path.join(process.env.HOME || "", ".local/bin"), ...(process.env.PATH || "").split(path.delimiter), "/usr/bin"];
+    const found = places.map((p) => path.join(p, "macstation-mcp")).find((p) => fs.existsSync(p));
+    return found ? Promise.resolve(found) : Promise.reject(new Error("MacStation isn't installed. Install it, or set the server setting to where macstation-mcp is."));
+  }
   return new Promise((resolve, reject) => {
     execFile("mdfind", [`kMDItemCFBundleIdentifier == "${bundleID}"`], (error, out) => {
       const apps = ["/Applications/MacStation.app", ...(out || "").split("\n").filter(Boolean)];

@@ -1,0 +1,5 @@
+Description: PlayStation emulator
+ MacStation emulates the original PlayStation, with OpenBIOS, a free BIOS. It
+ has a game library, save states and rewind, windows for discs, memory cards
+ and video memory, a debugger that steps backwards, and an MCP server for AI
+ agents (macstation-mcp).

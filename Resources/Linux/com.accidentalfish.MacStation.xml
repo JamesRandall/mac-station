@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The files MacStation opens, for the desktop's file manager. (Discs' types are the desktop's own already, but for .ccd.) -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-ccd">
+    <comment>CloneCD disc image</comment>
+    <generic-icon name="application-x-cd-image"/>
+    <glob pattern="*.ccd"/>
+  </mime-type>
+  <mime-type type="application/x-macstation-program">
+    <comment>PlayStation program</comment>
+    <generic-icon name="application-x-executable"/>
+    <glob pattern="*.psexe"/>
+    <glob pattern="*.psx"/>
+  </mime-type>
+  <mime-type type="application/x-macstation-state">
+    <comment>MacStation save state</comment>
+    <generic-icon name="application-x-generic"/>
+    <glob pattern="*.macstationstate"/>
+  </mime-type>
+</mime-info>

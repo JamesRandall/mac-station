@@ -105,7 +105,7 @@ private struct SlotView: View {
         saves = (d["saves"] as? [JSON] ?? []).map { s in
             let px = (s["icon"] as? [NSNumber] ?? []).map(\.uint32Value)
             return Save(id: s["block"] as? Int ?? 0, title: s["title"] as? String ?? "", serial: s["serial"] as? String ?? "", blocks: s["blocks"] as? Int ?? 1,
-                        icon: px.count == 256 ? CGImage.pixels(px, width: 16, height: 16) : nil)
+                        icon: px.count == 256 ? CGImage.pixels(px, width: 16, height: 16, alpha: true) : nil)
         }
     }
     private func delete(_ s: Save) {

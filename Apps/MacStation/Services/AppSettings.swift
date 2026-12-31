@@ -1,6 +1,6 @@
 import Foundation
+import Observation
 import StationKit
-import SwiftUI
 
 /// What Settings remembers.
 @MainActor @Observable
@@ -10,7 +10,11 @@ final class AppSettings {
     nonisolated static let selfTestFolder: URL? = ProcessInfo.processInfo.environment["MACSTATION_SELFTEST"].map { URL(fileURLWithPath: $0) }
     nonisolated static var isSelfTest: Bool { selfTestFolder != nil }
     nonisolated(unsafe) static let store: UserDefaults = {
+        #if os(Linux)
+        guard isSelfTest else { return KeptDefaults(suiteName: nil)! }
+        #else
         guard isSelfTest else { return .standard }
+        #endif
         let d = UserDefaults(suiteName: "com.accidentalfish.macstation.selftest")!
         d.removePersistentDomain(forName: "com.accidentalfish.macstation.selftest")
         return d
@@ -59,7 +63,11 @@ final class AppSettings {
 
     static var biosFolder: URL { folder("BIOS") }
     nonisolated static var openBIOS: URL? {
+        #if os(Linux)
+        Files.shared("openbios.bin", source: "resources/openbios.bin")
+        #else
         Bundle.main.url(forResource: "openbios", withExtension: "bin")
+        #endif
     }
     struct BIOS: Identifiable, Hashable { let file: String, name: String; var id: String { file } }
     var bioses: [BIOS] {
